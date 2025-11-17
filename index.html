@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار اللغة الإنجليزية - الوحدة الثانية (Grade 12)</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --correct-color: #27ae60;
+            --wrong-color: #c0392b;
+            --bg-color: #f4f6f7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .question-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            direction: ltr;
+            text-align: left;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            direction: ltr;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #f0faff;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        .result {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 20px;
+            display: none;
+        }
+
+        /* Feedback Styles */
+        .correct-answer {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+            color: #155724;
+        }
+
+        .wrong-answer {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+            color: #721c24;
+        }
+        
+        .explanation {
+            display: none;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Grade 12 - Unit 2: On the Move</h1>
+    <h3>Advanced & Comprehensive Quiz (105 Questions)</h3>
+
+    <form id="quizForm">
+        
+        <div class="section-title">Section 1: Vocabulary - Verbs of Movement</div>
+
+        <div id="questions-container">
+            </div>
+
+        <div class="controls">
+            <button type="button" onclick="checkAnswers()">Submit Answers / تحقق من الإجابات</button>
+        </div>
+    </form>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+    const questions = [
+        // --- Vocabulary: Verbs of Movement ---
+        {
+            q: "After twisting his ankle during the football match, the player ______ off the pitch in pain.",
+            options: ["strode", "hobbled", "surged", "shuffled"],
+            correct: 1,
+            expl: "Hobble means to walk with difficulty because of injury."
+        },
+        {
+            q: "The train stopped suddenly, causing the passengers to ______ forward.",
+            options: ["lurch", "stride", "shuffle", "wobble"],
+            correct: 0,
+            expl: "Lurch means to make a sudden, unsteady movement forward or sideways."
+        },
+        {
+            q: "The exhausted travelers ______ out of the airport, barely lifting their feet.",
+            options: ["shuffled", "surged", "strode", "gazed"],
+            correct: 0,
+            expl: "Shuffle means to walk by dragging one's feet along or without lifting them fully."
+        },
+        {
+            q: "When the gates opened, the crowd ______ forward to get the best seats.",
+            options: ["stumbled", "wobbled", "surged", "hobbled"],
+            correct: 2,
+            expl: "Surge means to move suddenly and powerfully forward (often used for crowds or water)."
+        },
+        {
+            q: "The angry customer ______ up to the manager's desk and demanded a refund.",
+            options: ["staggered", "shuffled", "strode", "lurched"],
+            correct: 2,
+            expl: "Stride means to walk with long, decisive steps, often indicating confidence or anger."
+        },
+        {
+            q: "Carrying the heavy box made him ______ under the weight.",
+            options: ["stagger", "stride", "surge", "shuffle"],
+            correct: 0,
+            expl: "Stagger means to walk or move unsteadily, as if about to fall (often due to weight or dizziness)."
+        },
+        {
+            q: "The bicycle wheel was loose, causing it to ______ from side to side.",
+            options: ["stride", "wobble", "gaze", "surge"],
+            correct: 1,
+            expl: "Wobble means to move unsteadily from side to side."
+        },
+        {
+            q: "In the dark room, he ______ over a chair and fell.",
+            options: ["stumbled", "shuffled", "gazed", "surged"],
+            correct: 0,
+            expl: "Stumble means to trip or lose one's balance while walking."
+        },
+        {
+            q: "The literal meaning of 'fly' is to move through the air. The figurative meaning is to ______.",
+            options: ["move very slowly", "move quickly and suddenly", "move with difficulty", "move quietly"],
+            correct: 1,
+            expl: "Figuratively, 'to fly' means to move very fast."
+        },
+        {
+            q: "When he realized he was wrong, he started to ______, changing his opinion quickly.",
+            options: ["backpedal", "stride", "stagger", "lurch"],
+            correct: 0,
+            expl: "Backpedal means to reverse one's previous action or opinion."
+        },
+
+        // --- Vocabulary: Idioms related to movement ---
+        {
+            q: "This project is very difficult, but once we finish this part, it should be ______.",
+            options: ["driving force", "plain sailing", "rocky road", "uphill struggle"],
+            correct: 1,
+            expl: "Plain sailing means smooth and easy progress."
+        },
+        {
+            q: "The constant noise from the construction site is ______ me up the wall.",
+            options: ["driving", "walking", "running", "pushing"],
+            correct: 0,
+            expl: "Drive someone up the wall means to annoy or irritate them intensely."
+        },
+        {
+            q: "You should ______ clear of that area; it is known for heavy traffic.",
+            options: ["move", "steer", "drive", "walk"],
+            correct: 1,
+            expl: "Steer clear of means to avoid something or someone."
+        },
+        {
+            q: "We are all in the same ______; if the company fails, we all lose our jobs.",
+            options: ["ship", "car", "boat", "plane"],
+            correct: 2,
+            expl: "In the same boat means in the same difficult situation."
+        },
+        {
+            q: "She was the ______ force behind the new initiative.",
+            options: ["riding", "driving", "moving", "steering"],
+            correct: 1,
+            expl: "Driving force refers to the person or thing that motivates or directs a process."
+        },
+        {
+            q: "After the scandal, the company's reputation went ______.",
+            options: ["uphill", "downhill", "off road", "sideways"],
+            correct: 1,
+            expl: "Go downhill means to deteriorate or get worse."
+        },
+        {
+            q: "I paid far too much for this ticket. I think I've been taken for a ______.",
+            options: ["drive", "walk", "ride", "run"],
+            correct: 2,
+            expl: "Taken for a ride means to be deceived or cheated."
+        },
+        {
+            q: "Which idiom means 'to be completely confused'?",
+            options: ["in the driving seat", "at a crossroads", "completely at sea", "on the right track"],
+            correct: 2,
+            expl: "Completely at sea means confused or unsure what to do."
+        },
+
+        // --- Grammar: Inversion (Medium to Hard) ---
+        {
+            q: "______ have I seen such a beautiful sunset.",
+            options: ["Never", "Ever", "Always", "Sometimes"],
+            correct: 0,
+            expl: "Inversion is used with negative adverbials like 'Never'."
+        },
+        {
+            q: "Little ______ she know that the surprise party was for her.",
+            options: ["does", "did", "has", "is"],
+            correct: 1,
+            expl: "Inversion requires the auxiliary verb 'did' before the subject in the past simple."
+        },
+        {
+            q: "Not only ______ brilliant, but he is also very humble.",
+            options: ["he is", "is he", "he was", "was he"],
+            correct: 1,
+            expl: "After 'Not only', the subject and verb must be inverted."
+        },
+        {
+            q: "______ did I realize I had lost my wallet.",
+            options: ["Only when I arrived", "When I arrived only", "Only I arrived", "Arrived only"],
+            correct: 0,
+            expl: "'Only when' creates a time phrase that triggers inversion in the main clause."
+        },
+        {
+            q: "Hardly had we started eating ______ the phone rang.",
+            options: ["than", "when", "then", "after"],
+            correct: 1,
+            expl: "Hardly... when is a fixed structure for inversion."
+        },
+        {
+            q: "No sooner ______ the house than it started raining.",
+            options: ["had I left", "I had left", "did I leave", "I left"],
+            correct: 0,
+            expl: "No sooner takes the past perfect inverted (had + subject + V3)."
+        },
+        {
+            q: "Under no circumstances ______ the door be opened during the flight.",
+            options: ["should", "you should", "shouldn't", "might"],
+            correct: 0,
+            expl: "Inversion is required after 'Under no circumstances'."
+        },
+        {
+            q: "Seldom ______ such a display of talent.",
+            options: ["one sees", "sees one", "does one see", "one does see"],
+            correct: 2,
+            expl: "Seldom requires inversion with the auxiliary 'does' for present simple."
+        },
+        {
+            q: "______ effectively can the problem be solved.",
+            options: ["Only this way", "In this way only", "Only in this way", "This way"],
+            correct: 2,
+            expl: "'Only in this way' triggers inversion (can the problem...)."
+        },
+        {
+            q: "Rarely ______ so many people in the city center.",
+            options: ["there are", "are there", "there have been", "have there"],
+            correct: 1,
+            expl: "Rarely triggers inversion of 'there are' to 'are there'."
+        },
+        {
+            q: "Choose the correct sentence:",
+            options: [
+                "Never before I have been so insulted.",
+                "Never before have I been so insulted.",
+                "Never before I had been so insulted.",
+                "Have I never before been so insulted."
+            ],
+            correct: 1,
+            expl: "Correct inversion structure: Negative Adverb + Auxiliary + Subject + Verb."
+        },
+        {
+            q: "Scarcely had the match begun ______ it started to snow.",
+            options: ["than", "when", "then", "while"],
+            correct: 1,
+            expl: "Scarcely... when is the correct pair."
+        },
+        {
+            q: "On no account ______ told about the secret.",
+            options: ["should be he", "he should be", "should he be", "he be should"],
+            correct: 2,
+            expl: "On no account requires inversion."
+        },
+        {
+            q: "Not until the movie ended ______ how complex the plot was.",
+            options: ["I realized", "did I realize", "I did realize", "realized I"],
+            correct: 1,
+            expl: "Not until + time phrase + auxiliary + subject + verb."
+        },
+        {
+            q: "So quickly ______ that we couldn't catch him.",
+            options: ["did he run", "he ran", "ran he", "he did run"],
+            correct: 0,
+            expl: "So + adjective/adverb triggers inversion."
+        },
+        {
+            q: "Such ______ of the storm that trees were uprooted.",
+            options: ["the power was", "was the power", "the power", "was power"],
+            correct: 1,
+            expl: "Such + be + noun triggers inversion."
+        },
+        {
+            q: "______ anywhere have I seen such friendly people.",
+            options: ["Nowhere", "Somewhere", "Everywhere", "Anywhere"],
+            correct: 0,
+            expl: "Nowhere is a negative adverb that triggers inversion."
+        },
+        {
+            q: "Only by working hard ______ your goals.",
+            options: ["you will achieve", "will you achieve", "you achieve", "achieve you"],
+            correct: 1,
+            expl: "Only + prepositional phrase triggers inversion."
+        },
+        {
+            q: "At no time ______ permission to leave the room.",
+            options: ["did I give", "I gave", "I did give", "gave I"],
+            correct: 0,
+            expl: "At no time requires inversion."
+        },
+        {
+            q: "Had I known you were coming, I ______ a cake.",
+            options: ["would have baked", "will bake", "baked", "had baked"],
+            correct: 0,
+            expl: "This is an inverted 3rd conditional (If I had known -> Had I known)."
+        },
+        {
+            q: "Were ______ to happen, I would be devastated.",
+            options: ["it", "that", "this", "such a thing"],
+            correct: 3,
+            expl: "Inverted 2nd conditional. 'Were such a thing to happen' = 'If such a thing were to happen'."
+        },
+        {
+            q: "Should you ______ any assistance, please call us.",
+            options: ["needed", "need", "needs", "needing"],
+            correct: 1,
+            expl: "Inverted 1st conditional (If you should need -> Should you need). Use base form."
+        },
+
+        // --- Grammar: Cleft Sentences (Medium to Hard) ---
+        {
+            q: "I enjoyed the music. -> ______ I enjoyed was the music.",
+            options: ["That", "What", "Which", "It"],
+            correct: 1,
+            expl: "'What' clauses are common in cleft sentences."
+        },
+        {
+            q: "John broke the window. -> It was John ______ broke the window.",
+            options: ["which", "what", "who", "whose"],
+            correct: 2,
+            expl: "Use 'who' for people in cleft sentences starting with 'It was...'."
+        },
+        {
+            q: "I want to visit Petra. -> The place ______ I want to visit is Petra.",
+            options: ["when", "where", "what", "which"],
+            correct: 1,
+            expl: "Use 'where' for places in cleft sentences."
+        },
+        {
+            q: "He lost his keys. -> What happened ______ he lost his keys.",
+            options: ["was that", "is that", "was", "that"],
+            correct: 0,
+            expl: "The structure is 'What happened was that...'."
+        },
+        {
+            q: "The rain caused the flood. -> It was the rain ______ caused the flood.",
+            options: ["who", "that", "what", "where"],
+            correct: 1,
+            expl: "Use 'that' (or sometimes 'which') for inanimate objects in cleft sentences."
+        },
+        {
+            q: "I arrived yesterday. -> The day ______ I arrived was yesterday.",
+            options: ["where", "which", "when", "who"],
+            correct: 2,
+            expl: "Use 'when' for time references."
+        },
+        {
+            q: "He needs a holiday. -> What ______ is a holiday.",
+            options: ["does he need", "he needs", "needs he", "he need"],
+            correct: 1,
+            expl: "In the 'What' clause, the word order is normal (Subject + Verb)."
+        },
+        {
+            q: "They study hard. -> What they ______ study hard.",
+            options: ["do is", "did is", "do was", "are doing"],
+            correct: 0,
+            expl: "To emphasize the verb, we use 'do/does/did' + 'is/was' + verb."
+        },
+        {
+            q: "Complete the cleft sentence: \"______ I love most about summer is the ice cream.\"",
+            options: ["It", "That", "Which", "What"],
+            correct: 3,
+            expl: "'What' is used to introduce the thing being emphasized."
+        },
+        {
+            q: "The boys played football. -> It was football ______ the boys played.",
+            options: ["what", "that", "where", "when"],
+            correct: 1,
+            expl: "'It was X that...' is the standard structure."
+        },
+        {
+            q: "Select the correct cleft sentence for: 'The wind opened the door.'",
+            options: [
+                "What opened the door was the wind.",
+                "It was the door that the wind opened.",
+                "The wind was what opened the door.",
+                "It opened the door the wind."
+            ],
+            correct: 0,
+            expl: "Option 1 correctly emphasizes the subject (the wind)."
+        },
+        {
+            q: "The reason ______ I called you is to invite you to the party.",
+            options: ["what", "why", "where", "when"],
+            correct: 1,
+            expl: "The reason why..."
+        },
+        {
+            q: "The thing ______ annoys me most is traffic.",
+            options: ["who", "where", "that", "what"],
+            correct: 2,
+            expl: "The thing that..."
+        },
+        {
+            q: "Identify the cleft sentence:",
+            options: [
+                "He is the one who stole the cake.",
+                "He stole the cake yesterday.",
+                "The cake was stolen by him.",
+                "Stealing cakes is what he does."
+            ],
+            correct: 0,
+            expl: "Sentence 1 is a cleft sentence emphasizing 'He'."
+        },
+        {
+            q: "Which sentence emphasizes the time?",
+            options: [
+                "It was at 5 PM that he arrived.",
+                "It was him who arrived at 5 PM.",
+                "He arrived at 5 PM.",
+                "What he did was arrive at 5 PM."
+            ],
+            correct: 0,
+            expl: "This structure emphasizes the time element."
+        },
+
+        // --- Vocabulary: Phrasal Nouns ---
+        {
+            q: "The discovery of a new vaccine was a major medical ______.",
+            options: ["breakthrough", "breakout", "breakdown", "breakup"],
+            correct: 0,
+            expl: "Breakthrough means a sudden, dramatic, and important discovery or development."
+        },
+        {
+            q: "The project suffered a minor ______ due to lack of funding.",
+            options: ["setback", "setup", "setoff", "setting"],
+            correct: 0,
+            expl: "Setback is a reversal or check in progress."
+        },
+        {
+            q: "We need a quick ______ for the weekend.",
+            options: ["getover", "getaway", "getup", "getout"],
+            correct: 1,
+            expl: "Getaway is a short holiday or place to escape to."
+        },
+        {
+            q: "There was a public ______ over the new tax laws.",
+            options: ["outcry", "outset", "outcome", "output"],
+            correct: 0,
+            expl: "Outcry is a strong expression of public disapproval."
+        },
+        {
+            q: "From the ______, I knew this plan would fail.",
+            options: ["outset", "outcome", "layout", "outlet"],
+            correct: 0,
+            expl: "Outset means the start or beginning of something."
+        },
+        {
+            q: "The economic ______ for next year is positive.",
+            options: ["lookout", "outlook", "lookover", "lookin"],
+            correct: 1,
+            expl: "Outlook means the likely future situation."
+        },
+        {
+            q: "The company announced ______ in staff numbers.",
+            options: ["cutbacks", "cutouts", "cutoffs", "cutups"],
+            correct: 0,
+            expl: "Cutbacks are reductions in something (often money or staff)."
+        },
+        {
+            q: "The sudden ______ of the disease alarmed health officials.",
+            options: ["breakout", "outbreak", "breakdown", "outcast"],
+            correct: 1,
+            expl: "Outbreak is the sudden start of something unwelcome (like war or disease)."
+        },
+        {
+            q: "The initial ______ for the business was quite high.",
+            options: ["layout", "outlay", "outlet", "layer"],
+            correct: 1,
+            expl: "Outlay is an amount of money spent on something."
+        },
+        {
+            q: "We are waiting for the ______ of the election.",
+            options: ["income", "outcome", "comeout", "overcome"],
+            correct: 1,
+            expl: "Outcome is the result or effect of an action."
+        },
+
+        // --- Vocabulary: Adverb-Adjective Collocations ---
+        {
+            q: "It is ______ obvious that he is lying.",
+            options: ["blindingly", "widely", "highly", "deeply"],
+            correct: 0,
+            expl: "Collocation: Blindingly obvious."
+        },
+        {
+            q: "She is ______ opposed to the new policy.",
+            options: ["vehemently", "vastly", "gravely", "wildly"],
+            correct: 0,
+            expl: "Collocation: Vehemently opposed."
+        },
+        {
+            q: "The movie was ______ overrated.",
+            options: ["vastly", "fundamentally", "wholly", "deeply"],
+            correct: 0,
+            expl: "Collocation: Vastly overrated."
+        },
+        {
+            q: "His calculations were ______ inaccurate.",
+            options: ["wildly", "gravely", "fully", "heavily"],
+            correct: 0,
+            expl: "Collocation: Wildly inaccurate."
+        },
+        {
+            q: "The plan is ______ flawed.",
+            options: ["fundamentally", "infinitey", "highly", "widely"],
+            correct: 0,
+            expl: "Collocation: Fundamentally flawed."
+        },
+        {
+            q: "I am ______ mistaken if I thought you were honest.",
+            options: ["gravely", "fully", "blindingly", "vastly"],
+            correct: 0,
+            expl: "Collocation: Gravely mistaken."
+        },
+        {
+            q: "The accusations are ______ unjustified.",
+            options: ["wholly", "vastly", "wildly", "blindingly"],
+            correct: 0,
+            expl: "Collocation: Wholly unjustified."
+        },
+        {
+            q: "He was ______ offensive to the staff.",
+            options: ["deeply", "widely", "fully", "highly"],
+            correct: 0,
+            expl: "Collocation: Deeply offensive (or offensive implies Deeply)."
+        },
+        {
+            q: "This product is ______ available in supermarkets.",
+            options: ["readily", "gravely", "wildly", "vehemently"],
+            correct: 0,
+            expl: "Collocation: Readily available."
+        },
+        {
+            q: "It is ______ unlikely that it will snow in July.",
+            options: ["highly", "deeply", "fundamentally", "gravely"],
+            correct: 0,
+            expl: "Collocation: Highly unlikely."
+        },
+
+        // --- General Vocab & Comprehension ---
+        {
+            q: "In the 'Lost Words on the Metro' text, the station was ______ with tourists.",
+            options: ["teeming", "empty", "quiet", "void"],
+            correct: 0,
+            expl: "Teeming means be full of or swarming with."
+        },
+        {
+            q: "The noise in the square was described as a ______.",
+            options: ["commotion", "silence", "whisper", "calm"],
+            correct: 0,
+            expl: "Commotion refers to a state of confused and noisy disturbance."
+        },
+        {
+            q: "Malek ______ bumped into another passenger.",
+            options: ["inadvertently", "purposely", "intentionally", "gladly"],
+            correct: 0,
+            expl: "Inadvertently means without intention; accidentally."
+        },
+        {
+            q: "The passengers were ______ from the train.",
+            options: ["alighting", "mounting", "climbing", "rising"],
+            correct: 0,
+            expl: "Alighting means descending from a train, bus, or other form of transport."
+        },
+        {
+            q: "When writing an email of complaint, you should avoid being ______.",
+            options: ["assertive", "aggressive", "polite", "firm"],
+            correct: 1,
+            expl: "You should be assertive/firm but not aggressive."
+        },
+        {
+            q: "Which of the following is a 'reference device'?",
+            options: ["Pronoun", "Adjective", "Verb", "Preposition"],
+            correct: 0,
+            expl: "Pronouns (it, they, this) refer back or forward to nouns."
+        },
+        {
+            q: "In the phrase 'to top it all', what does it usually introduce?",
+            options: ["The best part", "The final (usually bad) event", "The beginning", "A summary"],
+            correct: 1,
+            expl: "It introduces the final and often most significant (negative) event."
+        },
+        {
+            q: "If someone says 'I'll give it a miss', what do they mean?",
+            options: ["They will do it", "They will skip it/not do it", "They will miss the target", "They are sad"],
+            correct: 1,
+            expl: "To give something a miss means to decide not to do it."
+        },
+        {
+            q: "The word 'serenely' means:",
+            options: ["Calmly and peacefully", "Loudly", "Angrily", "Quickly"],
+            correct: 0,
+            expl: "Serenely relates to being calm, peaceful, and untroubled."
+        },
+        {
+            q: "What does 'by the skin of our teeth' mean?",
+            options: ["With plenty of time", "Barely / Only just", "Using our teeth", "Painfully"],
+            correct: 1,
+            expl: "It means narrowly or barely escaping or succeeding."
+        },
+        // --- Mixed Hard Grammar/Vocab filler to reach 100+ ---
+        {
+            q: "Rarely ______ such a commitment to excellence.",
+            options: ["has the company shown", "the company has shown", "shown has the company", "has shown the company"],
+            correct: 0,
+            expl: "Inversion structure: Negative adverb + Aux + Subject + Verb."
+        },
+        {
+            q: "The boy ______ ball I borrowed is here.",
+            options: ["who", "whose", "which", "that"],
+            correct: 1,
+            expl: "Whose is the relative pronoun for possession."
+        },
+        {
+            q: "It was ______ who solved the puzzle.",
+            options: ["he", "him", "his", "himself"],
+            correct: 0,
+            expl: "In cleft sentences, subjective case (he) is formally correct, though object case (him) is common in speech. In exams, subject pronouns are often preferred."
+        },
+        {
+            q: "______ had I closed my eyes than I fell asleep.",
+            options: ["No sooner", "Hardly", "Scarcely", "Barely"],
+            correct: 0,
+            expl: "No sooner... than. (Hardly/Scarcely take 'when')."
+        },
+        {
+            q: "The train ______ along the tracks slowly.",
+            options: ["chugged", "surged", "bolted", "flew"],
+            correct: 0,
+            expl: "Chugged implies a slow, steady, possibly noisy movement (like a train)."
+        },
+        {
+            q: "She felt ______ by the vastness of the desert.",
+            options: ["fascinated", "fascinating", "fascination", "fascinate"],
+            correct: 0,
+            expl: "Passive adjective describing feelings."
+        },
+        {
+            q: "What I found surprising ______ his attitude.",
+            options: ["was", "were", "is", "are"],
+            correct: 0,
+            expl: "The 'What' clause acts as a singular subject here, so 'was'."
+        },
+        {
+            q: "Not for a moment ______ I would fail.",
+            options: ["did I think", "I thought", "thought I", "I did think"],
+            correct: 0,
+            expl: "Not for a moment triggers inversion."
+        },
+        {
+            q: "We need to find a ______ to this problem immediately.",
+            options: ["resolution", "resolving", "resolve", "resolute"],
+            correct: 0,
+            expl: "Resolution is the noun form needed here."
+        },
+        {
+            q: "The ______ of the project depends on funding.",
+            options: ["outcome", "outgo", "income", "go-out"],
+            correct: 0,
+            expl: "Outcome means result."
+        },
+        {
+            q: "They decided to ______ the meeting until tomorrow.",
+            options: ["put off", "call off", "set off", "take off"],
+            correct: 0,
+            expl: "Put off means to postpone."
+        },
+        {
+            q: "Little ______ that he was being watched.",
+            options: ["did he suspect", "suspected he", "he suspected", "was he suspected"],
+            correct: 0,
+            expl: "Little + did + subject + verb (Inversion)."
+        },
+        {
+            q: "This decision is ______ flawed.",
+            options: ["fundamentally", "blindingly", "highly", "deeply"],
+            correct: 0,
+            expl: "Fundamentally flawed is the correct collocation."
+        },
+        {
+            q: "If you are 'lost for words', you are:",
+            options: ["Unable to speak due to surprise/emotion", "Talking too much", "Lost in a city", "Reading a book"],
+            correct: 0,
+            expl: "Lost for words means unable to think of what to say."
+        },
+        {
+            q: "The crowd ______ closer to the stage.",
+            options: ["inched", "flew", "bolted", "thundered"],
+            correct: 0,
+            expl: "Inched means moved slowly and carefully."
+        },
+        {
+            q: "Only after the rain stopped ______ out.",
+            options: ["did we go", "we went", "went we", "we did go"],
+            correct: 0,
+            expl: "Only after + clause + auxiliary + subject + verb."
+        },
+        {
+            q: "The reason why I am late ______ the traffic.",
+            options: ["is", "are", "was", "were"],
+            correct: 0,
+            expl: "The reason... is."
+        },
+        {
+            q: "It was the teacher ______ helped me.",
+            options: ["which", "what", "who", "when"],
+            correct: 2,
+            expl: "Cleft sentence relative pronoun for a person."
+        },
+        {
+            q: "We had a minor ______ with the car engine.",
+            options: ["setback", "setoff", "setup", "setting"],
+            correct: 0,
+            expl: "Setback means a problem that delays progress."
+        },
+        {
+            q: "I am ______ opposed to your suggestion.",
+            options: ["vehemently", "highly", "widely", "greatly"],
+            correct: 0,
+            expl: "Vehemently opposed is the strong collocation."
+        },
+        {
+            q: "The heat in the desert was ______.",
+            options: ["intense", "high", "big", "strong"],
+            correct: 0,
+            expl: "Intense heat is the correct collocation."
+        },
+        {
+            q: "She ______ her way through the crowded room.",
+            options: ["elbowed", "kneed", "headed", "armed"],
+            correct: 0,
+            expl: "Elbowed one's way means to push through a crowd."
+        },
+        {
+            q: "To 'soak up the atmosphere' means to:",
+            options: ["Enjoy the feeling of a place", "Get wet in the rain", "Clean the room", "Ignore the surroundings"],
+            correct: 0,
+            expl: "Figurative meaning of soak up."
+        },
+        {
+            q: "The train ______ to a halt.",
+            options: ["rumbled", "walked", "ran", "flew"],
+            correct: 0,
+            expl: "Trains rumble (make a deep sound) as they move or stop."
+        },
+        {
+            q: "Were I to go, I ______ tell you.",
+            options: ["would", "will", "can", "shall"],
+            correct: 0,
+            expl: "Inverted 2nd conditional (If I were to go, I would...)."
+        },
+        {
+            q: "Should you need help, ______ me.",
+            options: ["call", "called", "would call", "calling"],
+            correct: 0,
+            expl: "Inverted 1st conditional (If you should need... call me - Imperative)."
+        },
+        {
+            q: "Had I known, I ______ differently.",
+            options: ["would have acted", "acted", "will act", "would act"],
+            correct: 0,
+            expl: "Inverted 3rd conditional."
+        },
+        {
+            q: "______ beautiful was the view that we stayed for hours.",
+            options: ["So", "Such", "Very", "Too"],
+            correct: 0,
+            expl: "So + adjective + inversion... that."
+        },
+        {
+            q: "______ a beautiful view was it that we stayed.",
+            options: ["Such", "So", "What", "How"],
+            correct: 0,
+            expl: "Such + a + adjective + noun + inversion... that."
+        },
+        {
+            q: "It ______ that makes me happy.",
+            options: ["is reading", "reading", "reads", "read"],
+            correct: 0,
+            expl: "It is [noun phrase/gerund] that..."
+        },
+        {
+            q: "What ______ was (to) apologize.",
+            options: ["he did", "did he", "he does", "does he"],
+            correct: 0,
+            expl: "What he did was..."
+        },
+        {
+            q: "The car was ______ cheap.",
+            options: ["dirt", "soil", "ground", "dust"],
+            correct: 0,
+            expl: "Dirt cheap is an idiom for very cheap."
+        },
+        {
+            q: "He bought a ______ car (used).",
+            options: ["second-hand", "two-hand", "second-time", "used-hand"],
+            correct: 0,
+            expl: "Second-hand means not new."
+        },
+        {
+            q: "There is a lot to be ______ for this idea.",
+            options: ["said", "told", "spoke", "talked"],
+            correct: 0,
+            expl: "There is a lot to be said for... (Evaluating options)."
+        },
+        {
+            q: "On ______ balance, I prefer the first option.",
+            options: ["the", "-", "a", "my"],
+            correct: 1,
+            expl: "On balance (no article)."
+        },
+        {
+            q: "I'm in two ______ about which one to choose.",
+            options: ["minds", "heads", "thoughts", "brains"],
+            correct: 0,
+            expl: "In two minds means undecided."
+        },
+        {
+            q: "There is no ______ of a doubt.",
+            options: ["shadow", "shade", "shape", "cloud"],
+            correct: 0,
+            expl: "Shadow of a doubt."
+        },
+        {
+            q: "To 'blow your budget' means to:",
+            options: ["Spend more than planned", "Save money", "Make a budget", "Lose money"],
+            correct: 0,
+            expl: "Idiom."
+        },
+        {
+            q: "The phrase 'Don't knock it 'til you've tried it' suggests:",
+            options: ["Try something before criticizing it", "Hit it before eating", "Don't open the door", "It is bad"],
+            correct: 0,
+            expl: "Idiom."
+        },
+        {
+            q: "Which word implies 'moving without a clear purpose or direction'?",
+            options: ["Milling (around)", "Marching", "Sprinting", "Dashing"],
+            correct: 0,
+            expl: "Crowds mill around."
+        },
+        {
+            q: "The noise was ______ (very loud).",
+            options: ["deafening", "blinding", "tasting", "feeling"],
+            correct: 0,
+            expl: "Deafening means extremely loud."
+        },
+        {
+            q: "He ______ a glance at his watch.",
+            options: ["stole", "took", "made", "did"],
+            correct: 0,
+            expl: "Steal a glance."
+        },
+        {
+            q: "The problem ______ its head again.",
+            options: ["reared", "lifted", "raised", "rose"],
+            correct: 0,
+            expl: "Rear its head means to appear (usually for a problem)."
+        },
+        {
+            q: "I ______ my tongue (stayed silent).",
+            options: ["bit", "held", "kept", "caught"],
+            correct: 0,
+            expl: "Bite one's tongue."
+        }
+    ];
+
+    // Function to shuffle array
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    // Build Quiz
+    const quizContainer = document.getElementById('questions-container');
+    
+    questions.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        
+        const questionText = document.createElement('div');
+        questionText.className = 'question-text';
+        questionText.innerHTML = `${index + 1}. ${item.q}`;
+        card.appendChild(questionText);
+
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        item.options.forEach((opt, i) => {
+            const label = document.createElement('label');
+            label.className = 'option-label';
+            
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = `q${index}`;
+            radio.value = i;
+            
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(opt));
+            optionsDiv.appendChild(label);
+        });
+
+        card.appendChild(optionsDiv);
+
+        // Explanation Div (Hidden initially)
+        const explDiv = document.createElement('div');
+        explDiv.id = `expl-${index}`;
+        explDiv.className = 'explanation';
+        explDiv.innerText = `Explanation: ${item.expl}`;
+        card.appendChild(explDiv);
+
+        quizContainer.appendChild(card);
+    });
+
+    function checkAnswers() {
+        let score = 0;
+        const resultsDiv = document.getElementById('result');
+        const allCards = document.querySelectorAll('.question-card');
+
+        questions.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const card = allCards[index];
+            const labels = card.querySelectorAll('.option-label');
+            const explanation = document.getElementById(`expl-${index}`);
+
+            // Reset styles
+            labels.forEach(l => {
+                l.classList.remove('correct-answer', 'wrong-answer');
+            });
+
+            // Highlight correct answer
+            labels[item.correct].classList.add('correct-answer');
+
+            if (selected) {
+                if (parseInt(selected.value) === item.correct) {
+                    score++;
+                } else {
+                    labels[parseInt(selected.value)].classList.add('wrong-answer');
+                }
+            }
+            
+            // Show explanation
+            explanation.style.display = 'block';
+        });
+
+        resultsDiv.style.display = 'block';
+        resultsDiv.innerText = `Your Score: ${score} / ${questions.length}`;
+        
+        // Scroll to top result
+        resultsDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
